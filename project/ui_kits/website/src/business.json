@@ -1,0 +1,37 @@
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "@id": "https://www.rdbtravels.com/#business",
+  "name": "RDB Travels",
+  "description": "RDB Travels arranges taxis, cars, Tempo Travellers and buses with drivers from Ahmedabad for local trips, airport transfers and outstation travel.",
+  "url": "https://www.rdbtravels.com",
+  "telephone": "+91 92136 12377",
+  "email": "hello@rdbtravels.in",
+  "founder": {
+    "@type": "Person",
+    "name": "Ronak Dineshbhai Barot"
+  },
+  "foundingDate": "2015",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "A/501, Rajvi Elegance, Nikol",
+    "postalCode": "382350",
+    "addressLocality": "Ahmedabad",
+    "addressRegion": "Gujarat",
+    "addressCountry": "IN"
+  },
+  "areaServed": [
+    {
+      "@type": "City",
+      "name": "Ahmedabad"
+    },
+    {
+      "@type": "State",
+      "name": "Gujarat"
+    },
+    {
+      "@type": "Country",
+      "name": "India"
+    }
+  ]
+}

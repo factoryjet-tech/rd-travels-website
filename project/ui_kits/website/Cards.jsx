@@ -1,13 +1,14 @@
 import React from 'react';
+import { openQuoteModal } from './Chrome.jsx';
 
 // RDB Travels — Cards (vehicle + route + scenario + faq + chips)
 
 const Chip = ({ children }) => <span className="chip">{children}</span>;
 
-const VehicleCard = ({ icon, image, altText, category, name, capacity, desc, ctaLabel, ctaHref }) => (
-  <article className="vehicle-card">
+const VehicleCard = ({ id, vehicle, icon, image, altText, category, name, capacity, desc, ctaLabel, ctaHref }) => (
+  <article id={id} className="vehicle-card">
     {image
-      ? <div className="vehicle-card__photo"><img src={image} alt={altText || name} loading="lazy" width="600" height="400" decoding="async" /></div>
+      ? <div className="vehicle-card__photo"><img src={image} alt={altText || name} loading="lazy" width="756" height="500" decoding="async" /><span className="photo-label">Illustrative</span></div>
       : <div className="vehicle-card__icon">{icon}</div>
     }
     <div>
@@ -16,23 +17,24 @@ const VehicleCard = ({ icon, image, altText, category, name, capacity, desc, cta
       <div className="vehicle-card__capacity">{capacity}</div>
     </div>
     <p className="vehicle-card__desc">{desc}</p>
-    <div className="vehicle-card__includes">Includes professional driver, fuel, AC</div>
-    <a href={ctaHref || "#"} style={{ fontWeight: 600, color: "var(--color-ink)", textDecoration: "none", fontSize: "0.95rem" }}>
-      {ctaLabel} <span className="arrow">→</span>
-    </a>
+    <div className="vehicle-card__includes">Driver included</div>
+    {ctaHref
+      ? <a className="vehicle-action" href={ctaHref}>{ctaLabel} <span className="arrow">→</span></a>
+      : <button className="vehicle-action" onClick={() => openQuoteModal({ vehicle })}>{ctaLabel} <span className="arrow">→</span></button>
+    }
   </article>
 );
 
-const RouteCard = ({ n, name, meta, price, desc, href }) => (
+const RouteCard = ({ name, meta, desc, href, city = href?.split('-').pop() || 'ahmedabad' }) => (
   <article className="route-card">
-    <div className="route-card__numeral">{n}</div>
+    <img loading="lazy" decoding="async" alt="" width="756" height="500" className="postcard"
+      src={'/public/images/cities/' + city + '.webp'} />
     <h3 className="route-card__name">{name}</h3>
     <div className="route-card__meta">{meta}</div>
-    <div className="route-card__price">{price}</div>
     <p className="route-card__desc">{desc}</p>
     {href
-      ? <a href={href} style={{ fontWeight: 600, color: "var(--color-ink)", textDecoration: "none", fontSize: "0.95rem" }}>See route detail →</a>
-      : <a href="#" onClick={(e) => e.preventDefault()} style={{ fontWeight: 600, color: "var(--color-ink)", textDecoration: "none", fontSize: "0.95rem", opacity: 0.5 }}>WhatsApp for quote →</a>
+      ? <a href={href} style={{ fontWeight: 600, color: "var(--color-ink)", textDecoration: "none", fontSize: "0.95rem" }}>Plan this trip →</a>
+      : <button className="vehicle-action" onClick={openQuoteModal}>Request a quote →</button>
     }
   </article>
 );
@@ -42,15 +44,15 @@ const ScenarioCard = ({ icon, title, sub, onClick, href }) => (
     ? <a href={href} className="scenario-card">
         <span className="scenario-card__icon">{icon}</span>
         <div>
-          <h4 className="scenario-card__title">{title}</h4>
+          <span className="scenario-card__title">{title}</span>
           <p className="scenario-card__sub">{sub}</p>
         </div>
         <span className="scenario-card__arrow">→</span>
       </a>
-    : <button type="button" className="scenario-card" onClick={onClick}>
+    : <button type="button" className="scenario-card" onClick={onClick || (() => openQuoteModal({ route: title }))}>
         <span className="scenario-card__icon">{icon}</span>
         <div>
-          <h4 className="scenario-card__title">{title}</h4>
+          <span className="scenario-card__title">{title}</span>
           <p className="scenario-card__sub">{sub}</p>
         </div>
         <span className="scenario-card__arrow">→</span>

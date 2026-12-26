@@ -1,347 +1,39 @@
 <!DOCTYPE html>
 <html lang="en-IN">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#e87722" />
-  <meta name="color-scheme" content="light" />
-
-  <!-- Resource hints — reduce latency for critical external origins -->
-  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
-  <link rel="dns-prefetch" href="https://api.fontshare.com" />
-
-  <!-- Preload critical font (prevents FOUT) -->
-  <link rel="preload" href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700,800&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'" />
-  <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700,800&display=swap" /></noscript>
-
-  <!-- Open Graph / Social -->
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="RDB Travels — Car Rental &amp; Cab Service in Ahmedabad" />
-  <meta property="og:description" content="Ahmedabad car rental &amp; outstation cab service direct from operator since 2015. Sedan, Innova, Tempo Traveller, and Volvo bus with driver. GST-clear pricing, no broker markup." />
-  <meta property="og:site_name" content="RDB Travels" />
-  <meta property="og:locale" content="en_IN" />
-  <meta property="og:url" content="https://www.rdbtravels.com" />
-  <meta property="og:image" content="https://www.rdbtravels.com/public/images/og-image.jpg" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-
-  <!-- Twitter card -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:site" content="@rdbtravels" />
-  <meta name="twitter:image" content="https://www.rdbtravels.com/public/images/og-image.jpg" />
-
-  <!-- Canonical -->
-  <link rel="canonical" href="https://www.rdbtravels.com" />
-
-  <!-- Robots -->
-  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
-
-  <!-- Primary meta — default = Home; updated per-route via JS -->
-  <title>RDB Travels — Car Rental &amp; Cab Service, Ahmedabad</title>
-  <meta name="description" content="Ahmedabad car rental &amp; outstation cab — direct operator since 2015. Sedan, Innova, Tempo Traveller, Volvo bus. GST-clear pricing. Quote in 15 min." />
-
-  <link rel="stylesheet" href="styles.css" />
-
-  <!-- Structured Data: LocalBusiness -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "@id": "https://www.rdbtravels.com/#business",
-    "name": "RDB Travels",
-    "description": "Ahmedabad car rental and outstation cab service direct from operator since 2015. Sedan, Innova, Tempo Traveller (12–26 seater) and Volvo bus with professional driver for airport transfers, weddings, pilgrimage tours, and corporate travel. GST-compliant pricing, no broker markup.",
-    "url": "https://www.rdbtravels.com",
-    "telephone": "+91 92136 12377",
-    "email": "hello@rdbtravels.in",
-    "founder": {"@type": "Person", "name": "Ronak Dineshbhai Barot"},
-    "foundingDate": "2015",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "A/501, Rajvi Elegance, Nikol",
-      "postalCode": "382350",
-      "addressLocality": "Ahmedabad",
-      "addressRegion": "Gujarat",
-      "addressCountry": "IN"
-    },
-    "areaServed": [
-      {"@type": "City", "name": "Ahmedabad"},
-      {"@type": "State", "name": "Gujarat"},
-      {"@type": "Country", "name": "India"}
-    ],
-    "priceRange": "₹₹",
-    "openingHoursSpecification": {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
-      "opens": "00:00",
-      "closes": "23:59",
-      "description": "24×7 dispatch via WhatsApp"
-    }
-  }
-  </script>
-
-  <!-- Structured Data: Fleet — 8 Service schemas -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Service",
-        "serviceType": "Sedan with driver — Ahmedabad",
-        "provider": {"@id": "https://www.rdbtravels.com/#business"},
-        "areaServed": {"@type": "Country", "name": "India"},
-        "description": "Maruti Suzuki Dzire / Toyota Etios sedan with professional owner-driver. Comfortable for airport drops, business trips, and small-family outstation runs from Ahmedabad."
-      },
-      {
-        "@type": "Service",
-        "serviceType": "Maruti Ertiga MPV with driver — Ahmedabad",
-        "provider": {"@id": "https://www.rdbtravels.com/#business"},
-        "areaServed": {"@type": "Country", "name": "India"},
-        "description": "Maruti Ertiga 6-seater MPV with owner-driver. The family-friendly choice — extra space for luggage on multi-day Gujarat or Rajasthan trips from Ahmedabad."
-      },
-      {
-        "@type": "Service",
-        "serviceType": "Toyota Innova / Crysta SUV with driver — Ahmedabad",
-        "provider": {"@id": "https://www.rdbtravels.com/#business"},
-        "areaServed": {"@type": "Country", "name": "India"},
-        "description": "Toyota Innova or Innova Crysta SUV with owner-driver. Premium pick for long-distance comfort, executive transport, weddings, and NRI family trips from Ahmedabad."
-      },
-      {
-        "@type": "Service",
-        "serviceType": "12-seater Tempo Traveller with driver — Ahmedabad",
-        "provider": {"@id": "https://www.rdbtravels.com/#business"},
-        "areaServed": {"@type": "Country", "name": "India"},
-        "description": "12-seater AC Tempo Traveller with owner-driver. The workhorse for family tours, pilgrimage groups, and school trips from Ahmedabad. Push-back seats, luggage space."
-      },
-      {
-        "@type": "Service",
-        "serviceType": "17-seater Tempo Traveller with driver — Ahmedabad",
-        "provider": {"@id": "https://www.rdbtravels.com/#business"},
-        "areaServed": {"@type": "Country", "name": "India"},
-        "description": "17-seater AC Tempo Traveller with owner-driver. Ideal for extended families, mid-size corporate groups, and college trips from Ahmedabad."
-      },
-      {
-        "@type": "Service",
-        "serviceType": "26-seater Maharaja Tempo Traveller with driver — Ahmedabad",
-        "provider": {"@id": "https://www.rdbtravels.com/#business"},
-        "areaServed": {"@type": "Country", "name": "India"},
-        "description": "26-seater Maharaja Tempo Traveller with owner-driver. Push-back recliners, AC, and large luggage area. For wedding parties and premium group tours from Ahmedabad."
-      },
-      {
-        "@type": "Service",
-        "serviceType": "32-seater Mini Bus with driver — Ahmedabad",
-        "provider": {"@id": "https://www.rdbtravels.com/#business"},
-        "areaServed": {"@type": "Country", "name": "India"},
-        "description": "32-seater AC and non-AC mini bus with driver. School trips, mid-size wedding parties, and corporate offsites from Ahmedabad."
-      },
-      {
-        "@type": "Service",
-        "serviceType": "56-seater Volvo Multi-Axle Bus with driver — Ahmedabad",
-        "provider": {"@id": "https://www.rdbtravels.com/#business"},
-        "areaServed": {"@type": "Country", "name": "India"},
-        "description": "56-seater Volvo Multi-Axle and Bharat Benz coaches with driver. Premium long-distance group travel for weddings, large pilgrimage groups, and corporate events from Ahmedabad."
-      }
-    ]
-  }
-  </script>
-
-  <!-- Structured Data: FAQPage — all 20 Q&As -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "Are you a broker or a direct operator?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "A direct operator with a vetted owner-driver network. Founded 2015 by Ronak Dineshbhai Barot. We run the dispatch desk in Ahmedabad — we confirm the vehicle, vet and know every driver by name, and own accountability for your trip. The driver you get owns the vehicle and has made the route many times. No anonymous-app matching, no broker markup, no 'the operator said something else' on trip day. You can come visit the office before you book — most repeat customers have."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Do I need to pay an advance to get a quote?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "No. Quotes are free and non-binding. We send GST-itemised numbers on WhatsApp; you decide. For confirmed bookings, most one-day trips need no advance. Multi-day tours and bus bookings take a small confirmation amount (10–20% typical), balance settles after the trip."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Is the quote GST-inclusive?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "We itemise GST separately so you can see what's vehicle, what's tax. We're GST-registered (GSTIN displayed on every invoice), so corporate customers can claim input credit. The total on the WhatsApp quote is what you pay — no convenience fee at handover."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What's the largest vehicle you operate?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "56-seater Volvo Multi-Axle and 56-seater Bharat Benz coaches for premium long-distance. We also run 45-seater AC coaches, 40-seater AC mini coaches, and 32-seater non-AC mini buses. Below that, the full Tempo Traveller range (9, 12, 17, 20, 26-seater Maharaja). And cars from Sedan to Innova Crysta."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Do you handle airport drops and pickups for late-night flights?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes — Mumbai BOM Terminal 2 is our most-booked route, including 3am drops and 1am pickups. We work backwards from your boarding time, factor in toll and traffic, and pad realistically. Driver waits for delayed flights at no extra cost up to 90 minutes."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What permits and insurance cover the vehicles?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Every vehicle has a Tourist Vehicle Permit (TVP), All-India Tourist Permit (AITP) for inter-state travel, valid PUC and fitness, and comprehensive insurance covering passengers for the trip duration. Drivers are police-verified, vetted by our office, and known to dispatch by name — not anonymous-app matching. Documentation available on request."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What languages do your drivers speak?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Gujarati, Hindi, and basic English on every driver. Specific drivers speak Marathi (Mumbai/Maharashtra routes), Rajasthani (Rajasthan circuits), or other regional languages — request when booking."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Do you do single one-way drops, or only round-trips?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Both. One-way pricing is per-km outstation rate. Round-trip pricing has a slight per-day discount on the daily kilometers. Mumbai airport drop is the most common one-way; family pilgrimage and tours are usually round-trip."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How much does an Ahmedabad to Mumbai taxi cost?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "The Ahmedabad–Mumbai route is roughly 525 km on NH 48. Rates vary by vehicle class, travel date, and whether the trip is one-way or round-trip — a sedan one-way runs differently from an Innova round-trip. WhatsApp us your dates and group size for a GST-itemised quote; we usually respond in 15 minutes."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How many people fit in a tempo traveller?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Our Tempo Traveller range runs from 9-seater to 26-seater Maharaja. The standard 12-seater fits 12 passengers plus driver with luggage space; the 17-seater is the most-booked size for extended families and corporate groups; the 26-seater Maharaja has push-back recliner seats and a larger luggage bay. Tell us your group count on WhatsApp and we'll match you to the right vehicle."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Can I rent a car for a single day in Ahmedabad?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes — 8-hour city packages and outstation one-way day trips are available. A sedan or Innova for a single day covers airport transfers, business meetings in Vadodara, or any in-city requirement. Package rates are on the fleet cards; WhatsApp for an exact quote based on your route."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Are night halt charges and driver bata included in the quote?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Every quote we send is itemised — vehicle rate, driver bata, GST, and applicable night-halt allowance are all listed separately. There are no surprise additions at handover. Tolls, parking, and inter-state permits are billed at actuals and flagged in the quote upfront."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Do you provide a GST invoice for corporate bookings?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes. RDB Travels is GST-registered and issues a proper tax invoice for every trip — GSTIN is printed on the invoice. Corporate customers can claim input credit. Multiple trips can be consolidated on a single monthly invoice; mention that requirement when you book."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How do I book — WhatsApp, call, or the website?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "WhatsApp is the fastest path — share pickup, destination, date, and group size, and a GST-itemised quote comes back in about 15 minutes. For complex itineraries (multi-vehicle weddings, corporate retainers), a call works better. The quote form on the Contact page works too, and we follow up on WhatsApp."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What's the cancellation policy?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Cancellation terms depend on how far in advance you cancel and the vehicle class booked. Day-trip bookings cancelled 24 hours or more before departure are typically charge-free; multi-day tours and bus bookings follow a sliding scale. The exact terms are stated with your booking confirmation — no hidden clauses."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Can I book a Volvo bus for a wedding party from Ahmedabad?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes. Our 56-seater Volvo Multi-Axle and Bharat Benz coaches are booked regularly for wedding parties — as standalone guest transport or as part of a multi-vehicle arrangement (bridal car, band bus, family Tempos). Book early for peak wedding season. One call or WhatsApp to our desk handles the full fleet requirement."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Do you do multi-day trips like Rajasthan circuit, Statue of Unity, or Somnath–Dwarka?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes — multi-day outstation trips are a significant part of our bookings. Rajasthan circuits (Udaipur, Jaipur, Jodhpur), Somnath–Dwarka pilgrimage, Kutch and Bhuj, and longer routes to Pune or Nashik. We plan the itinerary day-by-day with realistic drive times, and the driver stays with your group throughout."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Do I get the same vehicle and driver across a multi-day trip?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes. The owner-driver who picks you up on day one stays with the trip through the last drop. This is not a relay system — the same person knows the route, knows the group, and is reachable directly. Ronak's dispatch desk also stays contactable for the full duration."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What if there's a breakdown or issue during the trip?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "The driver contacts the office immediately if anything flags on the road. Ronak's desk arranges a replacement vehicle or roadside support as fast as possible. All vehicles carry valid fitness certificates and are checked before departure — breakdown situations are rare, and we have a protocol when they happen."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Do you offer monthly car rental or long-term hire from Ahmedabad?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes — monthly retainer arrangements are available. A dedicated vehicle with a regular driver, consolidated monthly billing, and a GST invoice. Works well for businesses that need regular executive transport or frequent outstation travel without ad-hoc booking overhead. WhatsApp or call the office to discuss terms."
-        }
-      }
-    ]
-  }
-  </script>
-
-  <style>
-    /* Mobile sticky CTA bar — only renders below 760px */
-    .mobile-cta {
-      position: fixed;
-      left: 0; right: 0; bottom: 0;
-      background: rgba(255,255,255,0.96);
-      backdrop-filter: saturate(180%) blur(12px);
-      -webkit-backdrop-filter: saturate(180%) blur(12px);
-      border-top: 1px solid var(--color-border);
-      padding: 12px 16px;
-      display: none;
-      gap: 10px;
-      z-index: 50;
-    }
-    @media (max-width: 760px) {
-      .mobile-cta { display: flex; }
-      body { padding-bottom: 84px; }
-    }
-  </style>
-  <link rel="icon" type="image/png" href="/public/images/favicon.png" sizes="32x32" />
-  <link rel="apple-touch-icon" href="/public/images/favicon.png" sizes="180x180" />
-  <meta name="twitter:creator" content="@rdbtravels" />
+  <!-- Generated from src/render.jsx by npm run build. -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Car Rental and Taxi Service in Ahmedabad | RDB Travels</title>
+  <meta name="description" content="Rent a car with a driver in Ahmedabad for airport transfers, office visits or outstation trips. Compare cars, Tempo Travellers and buses. Get a quote on WhatsApp.">
+  <link rel="canonical" href="https://www.rdbtravels.com/">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="icon" href="/public/images/road.svg">
+  <link rel="preload" as="font" href="/public/fonts/switzer.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css?v=5">
+  <link rel="stylesheet" href="/journey.css?v=6">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:site_name" content="RDB Travels">
+  <meta property="og:url" content="https://www.rdbtravels.com/">
+  <meta property="og:title" content="Car Rental and Taxi Service in Ahmedabad | RDB Travels">
+  <meta property="og:description" content="Rent a car with a driver in Ahmedabad for airport transfers, office visits or outstation trips. Compare cars, Tempo Travellers and buses. Get a quote on WhatsApp.">
+  <meta property="og:image" content="https://www.rdbtravels.com/public/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Car Rental and Taxi Service in Ahmedabad | RDB Travels">
+  <meta name="twitter:description" content="Rent a car with a driver in Ahmedabad for airport transfers, office visits or outstation trips. Compare cars, Tempo Travellers and buses. Get a quote on WhatsApp.">
+  <meta name="twitter:image" content="https://www.rdbtravels.com/public/images/og-image.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","@id":"https://www.rdbtravels.com/#business","name":"RDB Travels","description":"RDB Travels arranges taxis, cars, Tempo Travellers and buses with drivers from Ahmedabad for local trips, airport transfers and outstation travel.","url":"https://www.rdbtravels.com","telephone":"+91 92136 12377","email":"hello@rdbtravels.in","founder":{"@type":"Person","name":"Ronak Dineshbhai Barot"},"foundingDate":"2015","address":{"@type":"PostalAddress","streetAddress":"A/501, Rajvi Elegance, Nikol","postalCode":"382350","addressLocality":"Ahmedabad","addressRegion":"Gujarat","addressCountry":"IN"},"areaServed":[{"@type":"City","name":"Ahmedabad"},{"@type":"State","name":"Gujarat"},{"@type":"Country","name":"India"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Service","serviceType":"Sedan (Dzire or Etios) with driver","description":"For a city meeting or airport drop with a couple of small bags.","provider":{"@id":"https://www.rdbtravels.com/#business"}},{"@type":"Service","serviceType":"Maruti Ertiga with driver","description":"A family car with a third row. Tell us how many suitcases you have if you need all six seats.","provider":{"@id":"https://www.rdbtravels.com/#business"}},{"@type":"Service","serviceType":"Toyota Innova or Crysta with driver","description":"For longer drives to Mumbai or Udaipur. Ask about the middle row if you prefer separate seats.","provider":{"@id":"https://www.rdbtravels.com/#business"}},{"@type":"Service","serviceType":"12-seater Tempo Traveller with driver","description":"Keep two families together on the road instead of splitting the group between cars.","provider":{"@id":"https://www.rdbtravels.com/#business"}},{"@type":"Service","serviceType":"17-seater Tempo Traveller with driver","description":"A good fit for an office outing or relatives arriving on the same flight.","provider":{"@id":"https://www.rdbtravels.com/#business"}},{"@type":"Service","serviceType":"26-seater Maharaja Tempo with driver","description":"For a wedding party or a group visiting several temples on the same trip.","provider":{"@id":"https://www.rdbtravels.com/#business"}},{"@type":"Service","serviceType":"32-seater mini bus with driver","description":"Move guests between a hotel and a wedding venue in one trip.","provider":{"@id":"https://www.rdbtravels.com/#business"}},{"@type":"Service","serviceType":"56-seater Volvo coach with driver","description":"For a full tour group. Check coach access at the hotel before you settle on a pickup point.","provider":{"@id":"https://www.rdbtravels.com/#business"}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I book a taxi in Ahmedabad?","acceptedAnswer":{"@type":"Answer","text":"Call our Ahmedabad taxi service on +91 92136 12377 or WhatsApp +91 70210 55109 with your pickup point, destination, date and passenger count. We’ll check which vehicle fits your trip. Once you’ve reviewed the fare, ask us to confirm the booking."}},{"@type":"Question","name":"Can I book a cab in Ahmedabad for my parents if I live elsewhere?","acceptedAnswer":{"@type":"Answer","text":"Yes. Send the name and phone number of the person travelling, along with the pickup address. Let us know who should receive the driver’s details and who will handle payment."}},{"@type":"Question","name":"Does the form confirm my cab booking?","acceptedAnswer":{"@type":"Answer","text":"The form opens a WhatsApp draft. Review it and press send. Your trip is booked once you and the team agree on the details and you receive a confirmation."}},{"@type":"Question","name":"Can I change the pickup time after booking?","acceptedAnswer":{"@type":"Answer","text":"Reply in the same WhatsApp chat with your booking date and the new time. We’ll check the driver’s schedule and let you know if the change affects the fare."}},{"@type":"Question","name":"How much does a local cab service in Ahmedabad cost?","acceptedAnswer":{"@type":"Answer","text":"A single drop and a day of visits are priced differently. For a drop, send both addresses. For a day hire, add the hours and stops you need. We can then quote the trip in the car you want."}},{"@type":"Question","name":"How do I choose the best cab service in Ahmedabad for my trip?","acceptedAnswer":{"@type":"Answer","text":"Compare the total for the same route, dates and vehicle. A lower per-kilometre rate can cost more if it comes with a higher daily minimum. Check driver allowance, tolls, parking and tax on both quotes."}},{"@type":"Question","name":"Do I need to pay an advance?","acceptedAnswer":{"@type":"Answer","text":"You can request a quote without paying. Before you reserve a vehicle, check the advance required for your dates, when the balance is due and how a cancellation would affect the payment."}},{"@type":"Question","name":"Can I request a GST invoice for a work trip?","acceptedAnswer":{"@type":"Answer","text":"Yes. Tell us you need a GST invoice when you enquire. Share the company’s billing name and GST details with the office before the invoice is prepared."}},{"@type":"Question","name":"Can I rent a car without a driver?","acceptedAnswer":{"@type":"Answer","text":"RDB Travels arranges vehicles with drivers. If you want to drive the car yourself, you’ll need a self-drive rental provider."}},{"@type":"Question","name":"Will six people and six suitcases fit in an Innova?","acceptedAnswer":{"@type":"Answer","text":"It depends on the seat layout and suitcase sizes. With the back row in use, luggage space is limited. Send us the bag count and sizes so we can compare an Innova with a small Tempo Traveller."}},{"@type":"Question","name":"What can I book for 12 to 17 passengers?","acceptedAnswer":{"@type":"Answer","text":"Ask about a 12, 14 or 17-seater Tempo Traveller. For an overnight trip, include the number of large bags. A group that fills every seat may need a larger vehicle."}},{"@type":"Question","name":"Can you arrange a car and a bus for a wedding?","acceptedAnswer":{"@type":"Answer","text":"Yes. Share a guest list by pickup point and the times people need to reach the venue. We can price a separate car for the family and a bus for the guests."}},{"@type":"Question","name":"Can I arrange a corporate taxi service for a visiting client?","acceptedAnswer":{"@type":"Answer","text":"Yes. Send the flight number and the first appointment time. Tell us who should meet the driver, who can approve a change of plan and whether the invoice goes to your office."}},{"@type":"Question","name":"What’s the best way to book a car for regular office visits?","acceptedAnswer":{"@type":"Answer","text":"If the same person travels most working days, ask for a monthly quote. For a handful of client visits, price each day separately. Compare both using the same hours and distance."}},{"@type":"Question","name":"Can a hotel book an airport transfer for a guest?","acceptedAnswer":{"@type":"Answer","text":"Yes. The front desk can send the arrival time, flight number, hotel entrance and bag count. Agree on a meeting point and who will pay before confirming the pickup."}},{"@type":"Question","name":"Can employees travel together to a work event?","acceptedAnswer":{"@type":"Answer","text":"Yes. Share the number of people boarding at each stop. For a team of 15, ask about a 17-seater Tempo Traveller. For 30 people leaving one office, compare a 32-seater mini bus."}},{"@type":"Question","name":"Can I get a one-way cab from Ahmedabad to Mumbai?","acceptedAnswer":{"@type":"Answer","text":"Yes. Tell us where in Mumbai you want to get down. For an airport drop, include the flight number, departure date and terminal. We’ll check the one-way fare for that journey."}},{"@type":"Question","name":"Can I book an Ahmedabad airport pickup at night?","acceptedAnswer":{"@type":"Answer","text":"Send your flight number and arrival date in advance so we can check availability. If you land after midnight, use the date shown for arrival on your ticket."}},{"@type":"Question","name":"Can we visit Udaipur and Jaipur in the same trip?","acceptedAnswer":{"@type":"Answer","text":"Yes. Share the nights you’ve booked in each city and the place you’d like to finish. Include local sightseeing if you want the car between hotel check-in and checkout."}},{"@type":"Question","name":"Can we add a pickup on the way?","acceptedAnswer":{"@type":"Answer","text":"Send the second address before you confirm the fare. For example, if someone is joining you in Vadodara on the drive to Surat, include their meeting point and preferred time."}}]}</script>
 </head>
 <body>
   <a class="skip-to-content" href="#main-content">Skip to main content</a>
-  <div id="root"></div>
-
-  <!-- Pre-compiled bundle: React + app, ~60KB gzipped. No Babel runtime needed. -->
-  <script src="dist/bundle.js" defer></script>
+  <div id="root" data-page="home"><header class="nav"><div class="container nav__inner"><a href="/" class="brand"><span>RDB Travels</span></a><nav id="primary-nav" class="nav__links" aria-label="Primary navigation"><a href="/" class="nav__link" aria-current="page">Home</a><div class="nav__dropdown-wrap"><button class="nav__link nav__dropdown-toggle" aria-haspopup="true" aria-expanded="false">Services <span class="nav__caret">▾</span></button><div class="nav__dropdown-panel"><a class="nav__dropdown-item" href="/car-rental-ahmedabad">Car rental with driver</a><a class="nav__dropdown-item" href="/corporate-car-rental-ahmedabad">Corporate car rental</a><a class="nav__dropdown-item" href="/tempo-traveller-hire-ahmedabad">Tempo Traveller Hire</a><a class="nav__dropdown-item" href="/bus-hire-ahmedabad">Bus with Driver</a><a class="nav__dropdown-item" href="/airport-transfer-ahmedabad">Airport Transfer</a><a class="nav__dropdown-item" href="/outstation-cab-ahmedabad">Outstation Cab</a></div></div><div class="nav__dropdown-wrap"><button class="nav__link nav__dropdown-toggle" aria-haspopup="true" aria-expanded="false">Routes <span class="nav__caret">▾</span></button><div class="nav__dropdown-panel"><a class="nav__dropdown-item" href="/routes/ahmedabad-to-mumbai">Ahmedabad → Mumbai</a><a class="nav__dropdown-item" href="/routes/ahmedabad-to-surat">Ahmedabad → Surat</a><a class="nav__dropdown-item" href="/routes/ahmedabad-to-vadodara">Ahmedabad → Vadodara</a><a class="nav__dropdown-item" href="/routes/ahmedabad-to-rajasthan">Ahmedabad → Rajasthan</a><a class="nav__dropdown-item" href="/routes/ahmedabad-to-pune">Ahmedabad → Pune</a><a class="nav__dropdown-item" href="/routes/ahmedabad-to-rajkot">Ahmedabad → Rajkot</a><a class="nav__dropdown-item" href="/routes/ahmedabad-to-bhuj">Ahmedabad → Bhuj</a><a class="nav__dropdown-item" href="/routes/ahmedabad-to-nashik">Ahmedabad → Nashik</a></div></div><a href="/about" class="nav__link">About</a><a href="/contact" class="nav__link">Contact</a><div class="nav__cta-group"><a href="https://wa.me/917021055109" class="btn btn-whatsapp nav__btn" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"></path></svg> WhatsApp</a><div class="call-menu" style="position:relative"><button class="btn btn-call nav__btn" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.37 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.33 1.85.57 2.81.7A2 2 0 0122 16.92z"></path></svg> Call <span class="nav__caret" aria-hidden="true">▾</span></button></div></div></nav><button class="nav__hamburger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-nav"><span class="nav__hamburger__line" aria-hidden="true"></span><span class="nav__hamburger__line" aria-hidden="true"></span><span class="nav__hamburger__line" aria-hidden="true"></span></button></div></header><main id="main-content"><section class="departure"><div class="container departure-grid"><div class="departure-copy"><span class="eyebrow">Local operator since 2015</span><h1>Car rental and taxi service in Ahmedabad</h1><p class="lead">Book a car with a driver for airport pickups, business meetings or trips to Mumbai, Udaipur and Jaipur. For larger groups, choose a Tempo Traveller or a bus with up to 56 seats.</p><div class="departure-actions"><button class="btn btn-whatsapp"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"></path></svg> Get a quote</button><a href="tel:+919213612377" class="btn btn-call"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.37 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.33 1.85.57 2.81.7A2 2 0 0122 16.92z"></path></svg> +91 92136 12377</a></div><p class="availability">Your request goes straight to our team in Nikol.</p></div><div class="departure-art"><div class="city-scene" id="city-scene"><picture><source media="(max-width: 550px)" srcSet="/public/images/journeys/small/mumbai.webp"/><img class="skyline" width="1902" height="827" src="/public/images/journeys/mumbai.webp" srcSet="/public/images/journeys/small/mumbai.webp 1080w, /public/images/journeys/mumbai.webp 1902w" sizes="(max-width: 940px) 90vw, (max-width: 1510px) 48vw, 680px" loading="eager" fetchpriority="high" alt="Illustrative view of an Innova near Bandra-Worli Sea Link, Mumbai"/></picture><picture hidden=""><source media="(max-width: 550px)" srcSet="/public/images/journeys/small/jaipur.webp"/><img class="skyline" width="1902" height="827" src="/public/images/journeys/jaipur.webp" srcSet="/public/images/journeys/small/jaipur.webp 1080w, /public/images/journeys/jaipur.webp 1902w" sizes="(max-width: 940px) 90vw, (max-width: 1510px) 48vw, 680px" loading="lazy" fetchpriority="low" alt="Illustrative view of an Innova near Hawa Mahal, Jaipur"/></picture><picture hidden=""><source media="(max-width: 550px)" srcSet="/public/images/journeys/small/udaipur.webp"/><img class="skyline" width="1902" height="827" src="/public/images/journeys/udaipur.webp" srcSet="/public/images/journeys/small/udaipur.webp 1080w, /public/images/journeys/udaipur.webp 1902w" sizes="(max-width: 940px) 90vw, (max-width: 1510px) 48vw, 680px" loading="lazy" fetchpriority="low" alt="Illustrative view of an Innova near Lake Pichola and City Palace, Udaipur"/></picture></div><div class="journey-picker"><span class="journey-start">Ahmedabad</span><svg class="drive" aria-hidden="true" viewBox="0 0 144 32" fill="none"><path d="M5 22C46 22 56 11 98 11H138" stroke="currentColor" stroke-width="2" stroke-dasharray="3 5" stroke-linecap="round"></path><circle cx="5" cy="22" r="4" fill="currentColor"></circle><g class="car"><path d="M-14 3v-6l4-1 4-6H4l5 6 5 2v5Z" fill="currentColor"></path><path d="M-7-4l3-4h2v4zm7 0v-4h3l3 4z" fill="white"></path><circle cx="-8" cy="3" r="3" stroke="white" fill="currentColor"></circle><circle cx="8" cy="3" r="3" stroke="white" fill="currentColor"></circle></g></svg><div role="group" aria-label="Preview a destination" class="city-choices"><button type="button" aria-pressed="true" aria-controls="city-scene">Mumbai</button><button type="button" aria-pressed="false" aria-controls="city-scene">Jaipur</button><button type="button" aria-pressed="false" aria-controls="city-scene">Udaipur</button></div><a href="/routes/ahmedabad-to-mumbai" class="route-go" aria-label="View Ahmedabad to Mumbai route" title="Ahmedabad → Mumbai"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 10H17M10 3l7 7-7 7"></path></svg></a><a href="/routes/ahmedabad-to-rajasthan#jaipur" hidden="" class="route-go" aria-label="View Ahmedabad to Jaipur route" title="Ahmedabad → Jaipur"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 10H17M10 3l7 7-7 7"></path></svg></a><a href="/routes/ahmedabad-to-rajasthan#udaipur" hidden="" class="route-go" aria-label="View Ahmedabad to Udaipur route" title="Ahmedabad → Udaipur"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 10H17M10 3l7 7-7 7"></path></svg></a></div></div></div><nav class="service-links" aria-label="Explore services"><div class="container"><a href="/car-rental-ahmedabad">Car rental<!-- --> <span aria-hidden="true">↗</span></a><a href="/corporate-car-rental-ahmedabad">Corporate travel<!-- --> <span aria-hidden="true">↗</span></a><a href="/airport-transfer-ahmedabad">Airport taxi<!-- --> <span aria-hidden="true">↗</span></a><a href="/outstation-cab-ahmedabad">Outstation cabs<!-- --> <span aria-hidden="true">↗</span></a><a href="/tempo-traveller-hire-ahmedabad">Tempo Traveller<!-- --> <span aria-hidden="true">↗</span></a><a href="/bus-hire-ahmedabad">Bus hire<!-- --> <span aria-hidden="true">↗</span></a></div></nav></section><section class="section fleet" id="fleet"><div class="container"><h2>How many people are travelling?</h2><p class="lead">The seats below are for passengers. If you’re bringing suitcases, tell us how many so we can check the boot space too.</p><div class="grid-auto-260"><article id="vehicle-0" class="vehicle-card"><div class="vehicle-card__photo"><img src="/public/images/vehicles/sedan-dzire.webp" alt="Sedan (Dzire or Etios)" loading="lazy" width="756" height="500" decoding="async"/><span class="photo-label">Illustrative</span></div><div><div class="vehicle-card__category">Car with driver</div><h3 class="vehicle-card__name">Sedan (Dzire or Etios)</h3><div class="vehicle-card__capacity">Up to 4 passengers</div></div><p class="vehicle-card__desc">For a city meeting or airport drop with a couple of small bags.</p><div class="vehicle-card__includes">Driver included</div><button class="vehicle-action">Get a quote<!-- --> <span class="arrow">→</span></button></article><article id="vehicle-1" class="vehicle-card"><div class="vehicle-card__photo"><img src="/public/images/vehicles/mpv-ertiga.webp" alt="Maruti Ertiga" loading="lazy" width="756" height="500" decoding="async"/><span class="photo-label">Illustrative</span></div><div><div class="vehicle-card__category">Car with driver</div><h3 class="vehicle-card__name">Maruti Ertiga</h3><div class="vehicle-card__capacity">Up to 6 passengers</div></div><p class="vehicle-card__desc">A family car with a third row. Tell us how many suitcases you have if you need all six seats.</p><div class="vehicle-card__includes">Driver included</div><button class="vehicle-action">Get a quote<!-- --> <span class="arrow">→</span></button></article><article id="vehicle-2" class="vehicle-card"><div class="vehicle-card__photo"><img src="/public/images/vehicles/suv-innova.webp" alt="Toyota Innova or Crysta" loading="lazy" width="756" height="500" decoding="async"/><span class="photo-label">Illustrative</span></div><div><div class="vehicle-card__category">Car with driver</div><h3 class="vehicle-card__name">Toyota Innova or Crysta</h3><div class="vehicle-card__capacity">6 or 7 passengers</div></div><p class="vehicle-card__desc">For longer drives to Mumbai or Udaipur. Ask about the middle row if you prefer separate seats.</p><div class="vehicle-card__includes">Driver included</div><button class="vehicle-action">Get a quote<!-- --> <span class="arrow">→</span></button></article><article id="vehicle-3" class="vehicle-card"><div class="vehicle-card__photo"><img src="/public/images/vehicles/tempo-12seater.webp" alt="12-seater Tempo Traveller" loading="lazy" width="756" height="500" decoding="async"/><span class="photo-label">Illustrative</span></div><div><div class="vehicle-card__category">Tempo Traveller</div><h3 class="vehicle-card__name">12-seater Tempo Traveller</h3><div class="vehicle-card__capacity">12 passengers</div></div><p class="vehicle-card__desc">Keep two families together on the road instead of splitting the group between cars.</p><div class="vehicle-card__includes">Driver included</div><a class="vehicle-action" href="/tempo-traveller-hire-ahmedabad">Compare Tempo Travellers<!-- --> <span class="arrow">→</span></a></article><article id="vehicle-4" class="vehicle-card"><div class="vehicle-card__photo"><img src="/public/images/vehicles/tempo-17seater.webp" alt="17-seater Tempo Traveller" loading="lazy" width="756" height="500" decoding="async"/><span class="photo-label">Illustrative</span></div><div><div class="vehicle-card__category">Tempo Traveller</div><h3 class="vehicle-card__name">17-seater Tempo Traveller</h3><div class="vehicle-card__capacity">17 passengers</div></div><p class="vehicle-card__desc">A good fit for an office outing or relatives arriving on the same flight.</p><div class="vehicle-card__includes">Driver included</div><a class="vehicle-action" href="/tempo-traveller-hire-ahmedabad">Compare Tempo Travellers<!-- --> <span class="arrow">→</span></a></article><article id="vehicle-5" class="vehicle-card"><div class="vehicle-card__photo"><img src="/public/images/vehicles/tempo-26seater-maharaja.webp" alt="26-seater Maharaja Tempo" loading="lazy" width="756" height="500" decoding="async"/><span class="photo-label">Illustrative</span></div><div><div class="vehicle-card__category">Tempo Traveller</div><h3 class="vehicle-card__name">26-seater Maharaja Tempo</h3><div class="vehicle-card__capacity">26 passengers</div></div><p class="vehicle-card__desc">For a wedding party or a group visiting several temples on the same trip.</p><div class="vehicle-card__includes">Driver included</div><a class="vehicle-action" href="/tempo-traveller-hire-ahmedabad">Compare Tempo Travellers<!-- --> <span class="arrow">→</span></a></article><article id="vehicle-6" class="vehicle-card"><div class="vehicle-card__photo"><img src="/public/images/vehicles/bus-32seater-mini.webp" alt="32-seater mini bus" loading="lazy" width="756" height="500" decoding="async"/><span class="photo-label">Illustrative</span></div><div><div class="vehicle-card__category">Bus hire</div><h3 class="vehicle-card__name">32-seater mini bus</h3><div class="vehicle-card__capacity">32 passengers</div></div><p class="vehicle-card__desc">Move guests between a hotel and a wedding venue in one trip.</p><div class="vehicle-card__includes">Driver included</div><a class="vehicle-action" href="/bus-hire-ahmedabad">Compare buses<!-- --> <span class="arrow">→</span></a></article><article id="vehicle-7" class="vehicle-card"><div class="vehicle-card__photo"><img src="/public/images/vehicles/bus-56seater-volvo.webp" alt="56-seater Volvo coach" loading="lazy" width="756" height="500" decoding="async"/><span class="photo-label">Illustrative</span></div><div><div class="vehicle-card__category">Bus hire</div><h3 class="vehicle-card__name">56-seater Volvo coach</h3><div class="vehicle-card__capacity">56 passengers</div></div><p class="vehicle-card__desc">For a full tour group. Check coach access at the hotel before you settle on a pickup point.</p><div class="vehicle-card__includes">Driver included</div><a class="vehicle-action" href="/bus-hire-ahmedabad">Compare buses<!-- --> <span class="arrow">→</span></a></article></div></div></section><section class="section container business-intro" aria-labelledby="business-title"><div class="prose"><h2 id="business-title">Corporate car rental and hotel transfers</h2><p>Is a client flying in for a meeting in Gandhinagar? Send us their flight time and office address. If they’re checking into a hotel first, we’ll include that stop in the quote.</p><a href="/corporate-car-rental-ahmedabad">Explore corporate cab services →</a></div><div class="booking-examples"><a href="/corporate-car-rental-ahmedabad#monthly"><strong>Monthly car rental</strong><span>Compare daily and monthly quotes for a car with a driver.</span></a><a href="/corporate-car-rental-ahmedabad#hotel-transfers"><strong>Airport pickups for hotel guests</strong><span>Plan arrivals by flight, luggage and hotel entrance.</span></a><a href="/corporate-car-rental-ahmedabad#vendors"><strong>Choosing a cab vendor</strong><span>Check waiting charges and billing terms before you commit.</span></a></div></section><section class="section destinations"><div class="container"><h2>Outstation cabs from Ahmedabad</h2><p class="lead">Use these drive times as a starting point. Traffic, meal breaks and your final address can change the journey.</p><div class="grid-auto-320"><article class="route-card"><img loading="lazy" decoding="async" alt="" width="756" height="500" class="postcard" src="/public/images/cities/mumbai.webp"/><h3 class="route-card__name">Ahmedabad to Mumbai</h3><div class="route-card__meta">About 525 km · 9 to 10 hours</div><p class="route-card__desc">Heading to the airport? Share your flight time and terminal so we can work back to a pickup time.</p><a href="/routes/ahmedabad-to-mumbai" style="font-weight:600;color:var(--color-ink);text-decoration:none;font-size:0.95rem">Plan this trip →</a></article><article class="route-card"><img loading="lazy" decoding="async" alt="" width="756" height="500" class="postcard" src="/public/images/cities/jaipur.webp"/><h3 class="route-card__name">Ahmedabad to Rajasthan</h3><div class="route-card__meta">Udaipur, Jaipur and beyond</div><p class="route-card__desc">Plan a single drop in Udaipur or share your overnight stops for a longer trip through Rajasthan.</p><a href="/routes/ahmedabad-to-rajasthan" style="font-weight:600;color:var(--color-ink);text-decoration:none;font-size:0.95rem">Plan this trip →</a></article><article class="route-card"><img loading="lazy" decoding="async" alt="" width="756" height="500" class="postcard" src="/public/images/cities/surat.webp"/><h3 class="route-card__name">Ahmedabad to Surat</h3><div class="route-card__meta">About 265 km · 4 to 5 hours</div><p class="route-card__desc">Visiting the textile markets? Include each stop and tell us when you expect to head back.</p><a href="/routes/ahmedabad-to-surat" style="font-weight:600;color:var(--color-ink);text-decoration:none;font-size:0.95rem">Plan this trip →</a></article><article class="route-card"><img loading="lazy" decoding="async" alt="" width="756" height="500" class="postcard" src="/public/images/cities/vadodara.webp"/><h3 class="route-card__name">Ahmedabad to Vadodara</h3><div class="route-card__meta">About 110 km · 1½ to 2 hours</div><p class="route-card__desc">Compare a one-way drop in Baroda with a return trip after your meeting.</p><a href="/routes/ahmedabad-to-vadodara" style="font-weight:600;color:var(--color-ink);text-decoration:none;font-size:0.95rem">Plan this trip →</a></article><article class="route-card"><img loading="lazy" decoding="async" alt="" width="756" height="500" class="postcard" src="/public/images/cities/rajkot.webp"/><h3 class="route-card__name">Ahmedabad to Rajkot</h3><div class="route-card__meta">About 215 km · 4 hours</div><p class="route-card__desc">Stop in Rajkot or carry on towards Jamnagar and Dwarka.</p><a href="/routes/ahmedabad-to-rajkot" style="font-weight:600;color:var(--color-ink);text-decoration:none;font-size:0.95rem">Plan this trip →</a></article><article class="route-card"><img loading="lazy" decoding="async" alt="" width="756" height="500" class="postcard" src="/public/images/cities/bhuj.webp"/><h3 class="route-card__name">Ahmedabad to Bhuj</h3><div class="route-card__meta">About 330 km · 6 hours</div><p class="route-card__desc">Choose a drop in Bhuj or keep a car for the next leg of your Kutch trip.</p><a href="/routes/ahmedabad-to-bhuj" style="font-weight:600;color:var(--color-ink);text-decoration:none;font-size:0.95rem">Plan this trip →</a></article><article class="route-card"><img loading="lazy" decoding="async" alt="" width="756" height="500" class="postcard" src="/public/images/cities/pune.webp"/><h3 class="route-card__name">Ahmedabad to Pune</h3><div class="route-card__meta">About 660 km · 10 to 12 hours</div><p class="route-card__desc">Allow time for breaks and the drive across Pune to your final address.</p><a href="/routes/ahmedabad-to-pune" style="font-weight:600;color:var(--color-ink);text-decoration:none;font-size:0.95rem">Plan this trip →</a></article><article class="route-card"><img loading="lazy" decoding="async" alt="" width="756" height="500" class="postcard" src="/public/images/cities/nashik.webp"/><h3 class="route-card__name">Ahmedabad to Nashik</h3><div class="route-card__meta">Maharashtra · One way or return</div><p class="route-card__desc">Tell us if your trip ends in Nashik or continues to Shirdi or Trimbakeshwar.</p><a href="/routes/ahmedabad-to-nashik" style="font-weight:600;color:var(--color-ink);text-decoration:none;font-size:0.95rem">Plan this trip →</a></article><article class="route-card"><img loading="lazy" decoding="async" alt="" width="756" height="500" class="postcard" src="/public/images/cities/ahmedabad.webp"/><h3 class="route-card__name">Going somewhere else?</h3><div class="route-card__meta">One way, return or several cities</div><p class="route-card__desc">Send us your itinerary, even if you’re still deciding where to stay.</p><button class="vehicle-action">Request a quote →</button></article></div></div></section><section class="section reasons"><div class="container"><div class="reasons-intro"><h2>How to compare taxi services in Ahmedabad</h2></div><div class="prose"><p>A drop at Mumbai airport is a different booking from a weekend in Mumbai with the car available both days. Tell us when you’ll last need the driver. That one detail helps us price the right trip.</p><p>When you compare quotes, check the kilometres and hours included, the driver’s allowance and any extra charges for tolls, parking or permits. If you need a GST invoice, let us know before booking.</p><a href="/contact">Send your trip details →</a></div></div></section><section class="home-faq"><div class="container"><div class="home-faq__header"><h2 class="home-faq__h2">Before you book a cab</h2></div><div class="home-faq__tabs" role="group" aria-label="FAQ categories"><button aria-pressed="true" class="home-faq__tab home-faq__tab--on">Booking</button><button aria-pressed="false" class="home-faq__tab">Fares</button><button aria-pressed="false" class="home-faq__tab">Vehicles</button><button aria-pressed="false" class="home-faq__tab">Business</button><button aria-pressed="false" class="home-faq__tab">Routes</button></div><div class="home-faq__cols"><div class="hfaq-item"><button class="hfaq-item__q" aria-expanded="false"><span class="hfaq-item__num">01</span><span class="hfaq-item__text">How do I book a taxi in Ahmedabad?</span><span class="hfaq-item__icon" aria-hidden="true">+</span></button><div class="hfaq-item__a" hidden=""><p>Call our Ahmedabad taxi service on +91 92136 12377 or WhatsApp +91 70210 55109 with your pickup point, destination, date and passenger count. We’ll check which vehicle fits your trip. Once you’ve reviewed the fare, ask us to confirm the booking.</p></div></div><div class="hfaq-item"><button class="hfaq-item__q" aria-expanded="false"><span class="hfaq-item__num">02</span><span class="hfaq-item__text">Can I book a cab in Ahmedabad for my parents if I live elsewhere?</span><span class="hfaq-item__icon" aria-hidden="true">+</span></button><div class="hfaq-item__a" hidden=""><p>Yes. Send the name and phone number of the person travelling, along with the pickup address. Let us know who should receive the driver’s details and who will handle payment.</p></div></div><div class="hfaq-item"><button class="hfaq-item__q" aria-expanded="false"><span class="hfaq-item__num">03</span><span class="hfaq-item__text">Does the form confirm my cab booking?</span><span class="hfaq-item__icon" aria-hidden="true">+</span></button><div class="hfaq-item__a" hidden=""><p>The form opens a WhatsApp draft. Review it and press send. Your trip is booked once you and the team agree on the details and you receive a confirmation.</p></div></div><div class="hfaq-item"><button class="hfaq-item__q" aria-expanded="false"><span class="hfaq-item__num">04</span><span class="hfaq-item__text">Can I change the pickup time after booking?</span><span class="hfaq-item__icon" aria-hidden="true">+</span></button><div class="hfaq-item__a" hidden=""><p>Reply in the same WhatsApp chat with your booking date and the new time. We’ll check the driver’s schedule and let you know if the change affects the fare.</p></div></div></div><div class="home-faq__cols" hidden=""><div class="hfaq-item"><button class="hfaq-item__q" aria-expanded="false"><span class="hfaq-item__num">01</span><span class="hfaq-item__text">How much does a local cab service in Ahmedabad cost?</span><span class="hfaq-item__icon" aria-hidden="true">+</span></button><div class="hfaq-item__a" hidden=""><p>A single drop and a day of visits are priced differently. For a drop, send both addresses. For a day hire, add the hours and stops you need. We can then quote the trip in the car you want.</p></div></div><div class="hfaq-item"><button class="hfaq-item__q" aria-expanded="false"><span class="hfaq-item__num">02</span><span class="hfaq-item__text">How do I choose the best cab service in Ahmedabad for my trip?</span><span class="hfaq-item__icon" aria-hidden="true">+</span></button><div class="hfaq-item__a" hidden=""><p>Compare the total for the same route, dates and vehicle. A lower per-kilometre rate can cost more if it comes with a higher daily minimum. Check driver allowance, tolls, parking and tax on both quotes.</p></div></div><div class="hfaq-item"><button class="hfaq-item__q" aria-expanded="false"><span class="hfaq-item__num">03</span><span class="hfaq-item__text">Do I need to pay an advance?</span><span class="hfaq-item__icon" aria-hidden="true">+</span></button><div class="hfaq-item__a" hidden=""><p>You can request a quote without paying. Before you reserve a vehicle, check the advance required for your dates, when the balance is due and how a cancellation would affect the payment.</p></div></div><div class="hfaq-item"><button class="hfaq-item__q" aria-expanded="false"><span class="hfaq-item__num">04</span><span class="hfaq-item__text">Can I request a GST invoice for a work trip?</span><span class="hfaq-item__icon" aria-hidden="true">+</span></button><div class="hfaq-item__a" hidden=""><p>Yes. Tell us you need a GST invoice when you enquire. Share the company’s billing name and GST details with the office before the invoice is prepared.</p></div></div></div><div class="home-faq__cols" hidden=""><div class="hfaq-item"><button class="hfaq-item__q" aria-expanded="false"><span class="hfaq-item__num">01</span><span class="hfaq-item__text">Can I rent a car without a driver?</span><span class="hfaq-item__icon" aria-hidden="true">+</span></button><div class="hfaq-item__a" hidden=""><p>RDB Travels arranges vehicles with drivers. If you want to drive the car yourself, you’ll need a self-drive rental provider.</p></div></div><div class="hfaq-item"><button class="hfaq-item__q" aria-expanded="false"><span class="hfaq-item__num">02</span><span class="hfaq-item__text">Will six people and six suitcases fit in an Innova?</span><span class="hfaq-item__icon" aria-hidden="true">+</span></button><div class="hfaq-item__a" hidden=""><p>It depends on the seat layout and suitcase sizes. With the back row in use, luggage space is limited. Send us the bag count and sizes so we can compare an Innova with a small Tempo Traveller.</p></div></div><div class="hfaq-item"><button class="hfaq-item__q" aria-expanded="false"><span class="hfaq-item__num">03</span><span class="hfaq-item__text">What can I book for 12 to 17 passengers?</span><span class="hfaq-item__icon" aria-hidden="true">+</span></button><div class="hfaq-item__a" hidden=""><p>Ask about a 12, 14 or 17-seater Tempo Traveller. For an overnight trip, include the number of large bags. A group that fills every seat may need a larger vehicle.</p></div></div><div class="hfaq-item"><button class="hfaq-item__q" aria-expanded="false"><span class="hfaq-item__num">04</span><span class="hfaq-item__text">Can you arrange a car and a bus for a wedding?</span><span class="hfaq-item__icon" aria-hidden="true">+</span></button><div class="hfaq-item__a" hidden=""><p>Yes. Share a guest list by pickup point and the times people need to reach the venue. We can price a separate car for the family and a bus for the guests.</p></div></div></div><div class="home-faq__cols" hidden=""><div class="hfaq-item"><button class="hfaq-item__q" aria-expanded="false"><span class="hfaq-item__num">01</span><span class="hfaq-item__text">Can I arrange a corporate taxi service for a visiting client?</span><span class="hfaq-item__icon" aria-hidden="true">+</span></button><div class="hfaq-item__a" hidden=""><p>Yes. Send the flight number and the first appointment time. Tell us who should meet the driver, who can approve a change of plan and whether the invoice goes to your office.</p></div></div><div class="hfaq-item"><button class="hfaq-item__q" aria-expanded="false"><span class="hfaq-item__num">02</span><span class="hfaq-item__text">What’s the best way to book a car for regular office visits?</span><span class="hfaq-item__icon" aria-hidden="true">+</span></button><div class="hfaq-item__a" hidden=""><p>If the same person travels most working days, ask for a monthly quote. For a handful of client visits, price each day separately. Compare both using the same hours and distance.</p></div></div><div class="hfaq-item"><button class="hfaq-item__q" aria-expanded="false"><span class="hfaq-item__num">03</span><span class="hfaq-item__text">Can a hotel book an airport transfer for a guest?</span><span class="hfaq-item__icon" aria-hidden="true">+</span></button><div class="hfaq-item__a" hidden=""><p>Yes. The front desk can send the arrival time, flight number, hotel entrance and bag count. Agree on a meeting point and who will pay before confirming the pickup.</p></div></div><div class="hfaq-item"><button class="hfaq-item__q" aria-expanded="false"><span class="hfaq-item__num">04</span><span class="hfaq-item__text">Can employees travel together to a work event?</span><span class="hfaq-item__icon" aria-hidden="true">+</span></button><div class="hfaq-item__a" hidden=""><p>Yes. Share the number of people boarding at each stop. For a team of 15, ask about a 17-seater Tempo Traveller. For 30 people leaving one office, compare a 32-seater mini bus.</p></div></div></div><div class="home-faq__cols" hidden=""><div class="hfaq-item"><button class="hfaq-item__q" aria-expanded="false"><span class="hfaq-item__num">01</span><span class="hfaq-item__text">Can I get a one-way cab from Ahmedabad to Mumbai?</span><span class="hfaq-item__icon" aria-hidden="true">+</span></button><div class="hfaq-item__a" hidden=""><p>Yes. Tell us where in Mumbai you want to get down. For an airport drop, include the flight number, departure date and terminal. We’ll check the one-way fare for that journey.</p></div></div><div class="hfaq-item"><button class="hfaq-item__q" aria-expanded="false"><span class="hfaq-item__num">02</span><span class="hfaq-item__text">Can I book an Ahmedabad airport pickup at night?</span><span class="hfaq-item__icon" aria-hidden="true">+</span></button><div class="hfaq-item__a" hidden=""><p>Send your flight number and arrival date in advance so we can check availability. If you land after midnight, use the date shown for arrival on your ticket.</p></div></div><div class="hfaq-item"><button class="hfaq-item__q" aria-expanded="false"><span class="hfaq-item__num">03</span><span class="hfaq-item__text">Can we visit Udaipur and Jaipur in the same trip?</span><span class="hfaq-item__icon" aria-hidden="true">+</span></button><div class="hfaq-item__a" hidden=""><p>Yes. Share the nights you’ve booked in each city and the place you’d like to finish. Include local sightseeing if you want the car between hotel check-in and checkout.</p></div></div><div class="hfaq-item"><button class="hfaq-item__q" aria-expanded="false"><span class="hfaq-item__num">04</span><span class="hfaq-item__text">Can we add a pickup on the way?</span><span class="hfaq-item__icon" aria-hidden="true">+</span></button><div class="hfaq-item__a" hidden=""><p>Send the second address before you confirm the fare. For example, if someone is joining you in Vadodara on the drive to Surat, include their meeting point and preferred time.</p></div></div></div></div></section><section class="section container booking-end"><h2>Where should we pick you up?</h2><button class="btn btn-whatsapp"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"></path></svg> Request a quote</button></section></main><footer class="footer"><div class="container"><div class="footer__grid"><div class="footer__brand"><a href="/" class="brand" style="color:var(--color-white)"><span style="color:var(--color-white)">RDB Travels</span></a><p style="margin:var(--space-4) 0 0;color:rgba(255,255,255,0.7);font-size:0.95rem;max-width:36ch">Book cars, Tempo Travellers and buses with drivers from our office in Nikol, Ahmedabad.</p><p style="margin:var(--space-3) 0 0;color:rgba(255,255,255,0.45);font-size:0.82rem;line-height:1.5">Founded 2015 · Ahmedabad, Gujarat<br/>Ronak Dineshbhai Barot, proprietor</p></div><div><p class="footer__col-title">Services</p><ul class="footer__list"><li><a href="/car-rental-ahmedabad">Car hire with driver</a></li><li><a href="/corporate-car-rental-ahmedabad">Corporate car rental</a></li><li><a href="/corporate-car-rental-ahmedabad#hotel-transfers">Hotel transfers</a></li><li><a href="/tempo-traveller-hire-ahmedabad">Tempo Traveller Hire</a></li><li><a href="/bus-hire-ahmedabad">Bus hire with driver</a></li><li><a href="/airport-transfer-ahmedabad">Ahmedabad airport taxi</a></li><li><a href="/outstation-cab-ahmedabad">Outstation Cab Booking</a></li></ul><p class="footer__col-title" style="margin-top:var(--space-6)">Quick Links</p><ul class="footer__list"><li><a href="/">Home</a></li><li><a href="/about">About Us</a></li><li><a href="/contact">Contact</a></li></ul></div><div><p class="footer__col-title">Popular Routes</p><ul class="footer__list"><li><a href="/routes/ahmedabad-to-mumbai">Ahmedabad → Mumbai</a></li><li><a href="/routes/ahmedabad-to-surat">Ahmedabad → Surat</a></li><li><a href="/routes/ahmedabad-to-vadodara">Ahmedabad → Vadodara</a></li><li><a href="/routes/ahmedabad-to-rajasthan">Ahmedabad → Rajasthan</a></li><li><a href="/routes/ahmedabad-to-pune">Ahmedabad → Pune</a></li><li><a href="/routes/ahmedabad-to-rajkot">Ahmedabad → Rajkot</a></li><li><a href="/routes/ahmedabad-to-bhuj">Ahmedabad → Bhuj / Kutch</a></li><li><a href="/routes/ahmedabad-to-nashik">Ahmedabad → Nashik</a></li></ul></div><div><p class="footer__col-title">Get in Touch</p><ul class="footer__list"><li><a href="https://wa.me/917021055109" target="_blank" rel="noopener noreferrer">WhatsApp <!-- -->+91 70210 55109</a></li><li><a href="tel:+917021055109">Call <!-- -->+91 70210 55109</a></li><li><a href="tel:+919213612377">Call <!-- -->+91 92136 12377</a></li><li><a href="mailto:hello@rdbtravels.in">hello@rdbtravels.in</a></li><li style="color:rgba(255,255,255,0.7)">A/501, Rajvi Elegance, Nikol, Ahmedabad – 382350</li></ul></div></div><div class="footer__bottom"><span>© 2026 RDB Travels. All rights reserved.</span><span>Nikol, Ahmedabad · Gujarat</span></div></div></footer><div class="mobile-cta"><a href="https://wa.me/917021055109" class="btn btn-whatsapp" style="flex:1;justify-content:center" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"></path></svg> WhatsApp us</a><div style="flex:1;display:flex;flex-direction:column;gap:0.35rem"><a href="tel:+917021055109" class="btn btn-call" style="justify-content:center;width:100%"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.37 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.33 1.85.57 2.81.7A2 2 0 0122 16.92z"></path></svg> <!-- -->+91 70210 55109</a><a href="tel:+919213612377" class="btn btn-call" style="justify-content:center;width:100%"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.37 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.33 1.85.57 2.81.7A2 2 0 0122 16.92z"></path></svg> <!-- -->+91 92136 12377</a></div></div></div>
+  <script defer src="/motion.js?v=5"></script>
+  <script defer src="/dist/bundle.js?v=6"></script>
 </body>
 </html>
